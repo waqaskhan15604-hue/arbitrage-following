@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>ArbScope Pro | Arbitrage Scanner</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <div>
+        <h1>ArbScope <span>PRO</span></h1>
+        <p>CRYPTO ARBITRAGE TERMINAL</p>
+      </div>
+    </div>
+    <div class="live-status">
+      <span class="pulse"></span>
+      <span id="connection">CONNECTING</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">REAL-TIME MARKET MONITOR</p>
+        <h2>Find the price gap.<br><span>Verify the opportunity.</span></h2>
+        <p class="subtitle">
+          Compare Binance, MEXC and Bitget spot markets.
+        </p>
+      </div>
+      <button id="scanBtn" class="primary-btn">↻ Scan Now</button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <p>OPPORTUNITIES</p>
+        <h3 id="opportunityCount">0</h3>
+        <small>Above minimum filter</small>
+      </article>
+      <article class="stat-card">
+        <p>BEST NET SPREAD</p>
+        <h3 id="bestSpread">0.00 <span>bps</span></h3>
+        <small>After estimated trading fees</small>
+      </article>
+      <article class="stat-card">
+        <p>SCANNED PAIRS</p>
+        <h3 id="scannedPairs">0</h3>
+        <small>Common USDT markets</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Arbitrage Opportunities</h3>
+          <p>Live order-book top prices from supported exchanges</p>
+        </div>
+        <span class="tag">SPOT ONLY</span>
+      </div>
+
+      <div class="filters">
+        <label>
+          Minimum net spread
+          <select id="spreadFilter">
+            <option value="100">100 bps</option>
+            <option value="150">150 bps</option>
+            <option value="200">200 bps</option>
+            <option value="300">300 bps</option>
+            <option value="500">500 bps</option>
+          </select>
+        </label>
+        <label>
+          Auto refresh
+          <select id="refreshRate">
+            <option value="15000">15 seconds</option>
+            <option value="30000">30 seconds</option>
+            <option value="60000">60 seconds</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="message" class="message">
+        Press Scan Now to fetch market data.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>COIN</th>
+              <th>BUY ON</th>
+              <th>SELL ON</th>
+              <th>BUY PRICE</th>
+              <th>SELL PRICE</th>
+              <th>NET SPREAD</th>
+              <th>EST. PROFIT</th>
+            </tr>
+          </thead>
+          <tbody id="opportunities">
+            <tr>
+              <td colspan="7" class="empty">
+                Waiting for first scan...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-actions">
+        <span id="lastUpdated">Last updated: --</span>
+        <button id="exportBtn" class="secondary-btn">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel">
+        <h3>Exchange Coverage</h3>
+        <div class="exchange-row">
+          <span class="exchange-dot binance"></span>
+          <strong>Binance</strong>
+          <span>Spot markets</span>
+        </div>
+        <div class="exchange-row">
+          <span class="exchange-dot mexc"></span>
+          <strong>MEXC</strong>
+          <span>Spot markets</span>
+        </div>
+        <div class="exchange-row">
+          <span class="exchange-dot bitget"></span>
+          <strong>Bitget</strong>
+          <span>Spot markets</span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Telegram Alerts</h3>
+        <p class="panel-description">
+          Test your Telegram bot connection.
+        </p>
+        <button id="telegramBtn" class="secondary-btn">
+          Test Telegram Connection
+        </button>
+        <p id="telegramMessage" class="small-message"></p>
+      </article>
+    </section>
+
+    <section class="warning">
+      <strong>Risk notice:</strong>
+      Displayed opportunities are estimates, not guaranteed profits.
+      Check order-book depth, fees, slippage, network availability and
+      withdrawal costs before making any trading decision.
+      This dashboard does not place trades.
+    </section>
+  </main>
+
+  <footer>
+    ArbScope Pro © 2026 · Scanner only · No automatic trading
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
